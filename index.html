@@ -1,35 +1,165 @@
----
-layout: default
-title: Home
-notitle: true
----
-<div class="jumbotron">
-  <p>
-    The <b> Laboratory for Atmospheric Research (LAR)</b> modeling
-    group at the <b>Washington State University </b> uses
-    atmospheric chemistry models, from local-scale to global-scale, to
-    study air quality, and interactions between air quality and climate change.<br><br>
-    <a href="join.html">Join us!</a>
-  </p>
-</div>
-
-<h2>News</h2>
-<ul class="news list-unstyled">
-{% for post in site.posts limit: site.front_page_news %}
-    {% if post.shortnews %}
-        <li class="shortnews">
-            <span class="date">{{ post.date | date_to_long_string }}</span>
-            {{ post.content }}
-        </li>
-    {% else %}
-        <li class="bloglink">
-            <span class="date">{{ post.date | date_to_long_string }}</span>
-            <a href="{{ post.url }}">&raquo; {{ post.title }}</a>
-        </li>
-    {% endif %}
-{% endfor %}
-</ul>
-{% assign numposts = site.posts | size %}
-{% if numposts >= site.front_page_news %}
-<p><a href="{{ site.base }}/blog/">Older posts&hellip;</a></p>
-{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yunha Lee’s portfolio in atmospheric science, machine learning, and scientific software.">
+<title>Yunha Lee | Atmospheric Science &amp; Machine Learning</title>
+<style>
+  :root { color-scheme: dark; --ink: #edf4ef; --muted: #a9bdba; --accent: #baf6ad; --line: #334b4c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b191d; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .wrap { width: min(72rem, 90%); margin-inline: auto; }
+  header, footer { padding-block: 1.3rem; }
+  header, nav, .topics, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.4rem; }
+  header { justify-content: space-between; }
+  header a { text-decoration: none; }
+  header nav a { color: var(--ink); }
+  .brand { font-weight: 750; }
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 1rem; overflow: hidden; padding: clamp(1.5rem, 5vw, 4.5rem); background: linear-gradient(130deg,#15282e,#113334); border: 1px solid var(--line); border-radius: 1.25rem; }
+  h1,h2,h3,p { margin-top: 0; }
+  h1,h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.04; }
+  h1 { font-size: clamp(3.3rem, 8vw, 7.5rem); margin-bottom: .2em; letter-spacing: -.07em; }
+  h2 { font-size: clamp(2.45rem, 5vw, 4.2rem); margin-bottom: .45em; letter-spacing: -.045em; }
+  .role { color: var(--accent); font-weight: 650; }
+  .lede { max-width: 37ch; color: var(--muted); }
+  .button { background: var(--accent); color: #11251a; border-radius: 100px; padding: .6rem 1.15rem; font-weight: 700; text-decoration: none; }
+  .atmosphere { width: min(100%, 21rem); aspect-ratio: 1; justify-self: center; margin: 1rem; border-radius: 50%; position: relative; border: 1px solid #7ac9aa; background: repeating-radial-gradient(ellipse at 28% 30%,transparent 0 12px,#99e4bd3b 13px 14px,transparent 15px 22px), radial-gradient(circle at 25% 25%,#b4eea6,#327a71 36%,#1d484d 62%,#0a202a 81%); box-shadow: 0 0 0 11px #95e9c211, 0 0 55px #5cbea34a, inset -19px -14px 40px #09232c; }
+  .atmosphere::after { content: ""; position: absolute; inset: -8% -10%; border: 1px solid #a2e8c36b; border-radius: 50%; transform: rotate(-29deg) scaleY(.46); }
+  main > section + section { margin-top: clamp(3rem, 8vw, 6rem); }
+  .topics { padding: 0; list-style: none; margin: 0 0 1.5rem; }
+  .topics a { display: block; border: 1px solid var(--line); border-radius: 100px; padding: .3rem .8rem; text-decoration: none; }
+  .topics a:hover, .topics a:focus-visible { background: #254242; }
+  .work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; align-items: start; }
+  .track { background: #122428; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .85rem; scroll-margin-top: 1rem; }
+  .track:target { border-color: var(--accent); }
+  h3 { font-size: 1.3rem; margin-bottom: .65rem; color: var(--accent); }
+  details { border-top: 1px solid var(--line); }
+  summary { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; padding: .85rem .15rem; cursor: pointer; font-weight: 650; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  summary small { grid-column: 1; color: var(--muted); font-weight: 450; }
+  details p { color: var(--muted); margin-bottom: .9rem; }
+  .papers { padding: 0; list-style: none; }
+  .papers li { padding: .85rem 0; border-top: 1px solid var(--line); }
+  .papers a { color: var(--ink); }
+  .papers span { display: block; font-size: .9rem; color: var(--muted); }
+  #background p { color: var(--muted); max-width: 65ch; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); }
+  @media (max-width: 650px) { .hero,.work-grid { grid-template-columns: 1fr; } .atmosphere { width: min(65%, 14rem); margin-block: 1.5rem; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#top">Yunha Lee</a>
+  <nav aria-label="Main navigation"><a href="#work">Portfolio</a><a href="#publications">Publications</a><a href="#background">About</a></nav>
+</header>
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="role">Atmospheric science · Machine learning</p>
+      <h1 id="name">Yunha Lee</h1>
+      <p class="lede">I build physics-based and data-driven models for the atmosphere, from global aerosol simulations to real-time methane monitoring.</p>
+      <div class="actions"><a class="button" href="#work">Explore my work</a><a href="https://scholar.google.com/citations?user=ivMapnMAAAAJ&amp;hl=en">Google Scholar ↗</a></div>
+    </div>
+    <div class="atmosphere" aria-hidden="true"></div>
+  </section>
+  <section id="work">
+    <h2>Portfolio</h2>
+    <ul class="topics" aria-label="Portfolio topics">
+      <li><a href="#methane">Methane &amp; emissions</a></li>
+      <li><a href="#air">Air quality &amp; health</a></li>
+      <li><a href="#climate">Climate &amp; aerosols</a></li>
+      <li><a href="#software">Scientific software</a></li>
+    </ul>
+    <div class="work-grid">
+      <section class="track" id="methane">
+        <h3>Methane &amp; emissions</h3>
+        <details>
+          <summary>Real-time methane monitoring<small>Lyten</small></summary>
+          <p>Developed and operationalized a system that detects, locates, and quantifies emissions using continuous sensor observations.</p>
+        </details>
+        <details>
+          <summary>Sensor calibration &amp; network design<small>Lyten</small></summary>
+          <p>Combined physics and machine learning to account for temperature, humidity, and baseline drift in metal-oxide sensors. Designed continuous monitoring layouts.</p>
+        </details>
+        <details>
+          <summary>Methane from satellite imagery<small>Carbon Solutions</small></summary>
+          <p>Developed a physics-based model for automated detection and quantification of methane emissions from satellite images.</p>
+        </details>
+      </section>
+      <section class="track" id="air">
+        <h3>Air quality &amp; health</h3>
+        <details>
+          <summary>Operational air quality forecasts<small>Washington State University</small></summary>
+          <p>Led the Pacific Northwest WRF–CMAQ forecasting system and evaluated a decade of forecasts, including the role of data assimilation, ensembles, and statistical post-processing.</p>
+        </details>
+        <details>
+          <summary>Machine learning for ozone &amp; PM₂.₅<small>WSU · CASUS</small></summary>
+          <p>Developed data-driven forecasts for Pacific Northwest monitoring sites and a high-resolution urban air quality modeling framework. <a href="https://doi.org/10.3389/fdata.2023.1124148">Related research ↗</a></p>
+        </details>
+        <details>
+          <summary>Data center energy &amp; public health<small>Carbon Solutions</small></summary>
+          <p>Linked location-specific energy supply and emissions to air quality and health impacts across the United States. Built a workflow from emissions processing to Quarto reporting.</p>
+        </details>
+        <details>
+          <summary>Wildfire smoke &amp; urban air quality<small>Washington State University</small></summary>
+          <p>Improved wildfire smoke representation in WRF–CMAQ and used WRF–Chem to study western U.S. smoke and urban effects on air quality.</p>
+        </details>
+      </section>
+      <section class="track" id="climate">
+        <h3>Climate &amp; aerosols</h3>
+        <details>
+          <summary>Global aerosol microphysics<small>NASA GISS · Columbia University</small></summary>
+          <p>Developed the aerosol microphysics component coupled to GISS ModelE2 and evaluated model simulations against global observations.</p>
+        </details>
+        <details>
+          <summary>Black carbon &amp; climate forcing<small>NASA GISS · Columbia University</small></summary>
+          <p>Led an international evaluation of historical black carbon simulations and their implications for snow albedo forcing. <a href="https://www.giss.nasa.gov/pubs/authors/ylee.html">Related research ↗</a></p>
+        </details>
+        <details>
+          <summary>Climate impacts on local air quality<small>Washington State University</small></summary>
+          <p>Developed a HYSPLIT–MOSAIC framework driven by downscaled climate data to study how future climate conditions could affect local air quality.</p>
+        </details>
+        <details>
+          <summary>Energy, transportation &amp; climate policy<small>Duke University</small></summary>
+          <p>Used global climate–chemistry simulations to assess how U.S. policy scenarios could affect climate, air quality, and public health.</p>
+        </details>
+      </section>
+      <section class="track" id="software">
+        <h3>Scientific software</h3>
+        <details>
+          <summary>napari hub lite<small>Independent research</small></summary>
+          <p>Initiated and led a streamlined version of the napari hub to preserve plugin discovery while reducing operational costs.</p>
+        </details>
+        <details>
+          <summary>Multidimensional visualization &amp; Zarr<small>Independent research</small></summary>
+          <p>Contributed to Python visualization tools and investigated Zarr storage configurations for faster image retrieval.</p>
+        </details>
+        <details>
+          <summary>Operational monitoring pipelines<small>Lyten</small></summary>
+          <p>Built automated workflows that connect cloud ingestion, quality control, sensor calibration, and dispersion modeling to interactive dashboards.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="papers">
+      <li><a href="https://doi.org/10.3389/fdata.2023.1124148">Machine learning-based ozone and PM₂.₅ forecasting in the Pacific Northwest</a><span>Fan et al. · Frontiers in Big Data · 2023</span></li>
+      <li><a href="https://doi.org/10.3389/fdata.2022.781309">Machine learning for local-scale ozone forecasting in Kennewick, WA</a><span>Fan et al. · Frontiers in Big Data · 2022</span></li>
+      <li><a href="https://www.giss.nasa.gov/pubs/authors/ylee.html">Climate and aerosol publications at NASA GISS</a><span>NASA Goddard Institute for Space Studies</span></li>
+    </ul>
+    <a href="https://scholar.google.com/citations?user=ivMapnMAAAAJ&amp;hl=en">Full publication list on Google Scholar ↗</a>
+  </section>
+  <section id="background">
+    <h2>About</h2>
+    <p>I’m an atmospheric scientist with more than 20 years of experience in computational modeling. My work spans industry, academic research, and open-source software. I earned my Ph.D. in Civil and Environmental Engineering at Carnegie Mellon University.</p>
+  </section>
+</main>
+<footer class="wrap"><nav aria-label="Profile links"><a href="https://github.com/yunhal">GitHub ↗</a><a href="https://www.linkedin.com/in/yunha-lee-8b3542b6/">LinkedIn ↗</a></nav></footer>
+</body>
+</html>
